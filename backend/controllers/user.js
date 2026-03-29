@@ -88,10 +88,15 @@ export const updateUser= async(req,res)=>{
         res.status(500).json({error:"update failed", details: error.message});   
     } 
 }
-export const getUser= async(req,res)=>{
+
+export const getUsers= async(req,res)=>{
     try {
-        
+        if(req.user.role!=="admin"){
+            return res.status(403).json({error:"Forbidden"})
+        }
+        const user = await User.find().select("-password");
+        return res.json({user})
     } catch (error) {
-        
+      res.status(500).json({error:"get user failed", details: error.message});
     }
 }
