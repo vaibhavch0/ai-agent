@@ -14,11 +14,12 @@
     "nodemon": "^3.1.14"
   },
   "dependencies": {
+    "@inngest/agent-kit": "^0.13.2",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
-    "inngest": "^4.0.2",
+    "inngest": "^4.1.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.3.1",
     "nodemailer": "^8.0.3"
