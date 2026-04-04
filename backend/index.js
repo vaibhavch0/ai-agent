@@ -5,9 +5,11 @@ import mongoose from "mongoose"
 import userRoutes from "./routes/user.js"
 import ticketRoutes from "./routes/ticket.js"
 import {inngest} from "./inngest/client.js"
-import{userSingup} from "./inngest/function/on-singup.js"
+import{userSignup} from "./inngest/function/on-signup.js"
 import{onTicketCreated} from "./inngest/function/on-ticket-create.js"
+import dotenv from "dotenv"
 
+dotenv.config();
 
 const PORT= process.env.PORT || 3000
 const app=express()
@@ -19,7 +21,7 @@ app.use("/api/auth",userRoutes);
 app.use("/api/ticket",ticketRoutes);
 app.use("/api/inngest",serve({
     client: inngest,
-    functions:[userSingup,onTicketCreated]
+    functions: [userSignup]
 }));
 
 mongoose.connect(process.env.MONGO_URI)
